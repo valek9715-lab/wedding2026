@@ -12,7 +12,8 @@
             --dark-emerald: #021410;
             --gold: #D4C4A8;
             --white: #F5F5F5;
-            --floral-img: url('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&q=80&w=1800');
+            /* Мы используем относительный путь. Файл bg.jpg должен лежать в той же папке, что и этот index.html */
+            --floral-img: url('./bg.jpg');
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -23,27 +24,28 @@
             color: var(--white);
             font-family: 'Montserrat', sans-serif;
             overflow-x: hidden;
+            min-height: 100vh;
         }
 
         .bg-fixed {
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
+            background-color: var(--dark-emerald);
             background-image: linear-gradient(rgba(2, 20, 16, 0.6), rgba(2, 20, 16, 0.85)), var(--floral-img);
             background-size: cover;
             background-position: center;
+            background-repeat: no-repeat;
             z-index: -1;
+            /* Фикс для отображения фона на iPhone */
+            -webkit-transform: translate3d(0,0,0);
+            transform: translate3d(0,0,0);
         }
 
         .reveal { opacity: 0; transform: translateY(20px); transition: all 1s ease; }
         .reveal.active { opacity: 1; transform: translateY(0); }
 
-        .section { 
-            padding: 60px 15px; 
-            text-align: center; 
-            max-width: 800px; 
-            margin: 0 auto; 
-        }
+        .section { padding: 60px 15px; text-align: center; max-width: 800px; margin: 0 auto; }
 
         .glass-panel {
             background: rgba(255, 255, 255, 0.05);
@@ -61,100 +63,53 @@
         .divider { width: 100px; height: 1px; background: var(--gold); margin: 0 auto 30px; position: relative; }
         .divider::after { content: '❦'; position: absolute; color: var(--gold); top: -12px; left: calc(50% - 10px); background: transparent; padding: 0 5px; }
 
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 20px;
-        }
-
+        .hero { height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 20px; }
         .names { font-family: 'Great Vibes', cursive; color: var(--gold); line-height: 1.1; margin-bottom: 20px; }
         .name-line { font-size: clamp(3rem, 12vw, 5.5rem); display: block; }
         .ampersand { font-size: 2.5rem; display: block; margin: 5px 0; opacity: 0.8; }
 
-        .date-line {
-            font-size: 1.4rem; letter-spacing: 5px; margin-bottom: 30px;
-            border-bottom: 1px solid var(--gold); padding-bottom: 10px; width: 250px;
-        }
+        .date-line { font-size: 1.4rem; letter-spacing: 5px; margin-bottom: 30px; border-bottom: 1px solid var(--gold); padding-bottom: 10px; width: 250px; }
 
         .timer { display: flex; gap: 15px; justify-content: center; margin-bottom: 35px; }
         .timer-item span { display: block; font-size: 2.2rem; color: var(--gold); font-weight: 200; }
         .timer-item { font-size: 0.7rem; letter-spacing: 1px; color: var(--white); }
 
         .btn-gold {
-            display: inline-block;
-            padding: 16px 32px; border: 1px solid var(--gold); color: var(--gold);
+            display: inline-block; padding: 16px 32px; border: 1px solid var(--gold); color: var(--gold);
             text-decoration: none; font-size: 0.75rem; letter-spacing: 2px;
-            text-transform: uppercase; transition: 0.3s; background: transparent;
-            font-weight: 600;
+            text-transform: uppercase; transition: 0.3s; background: transparent; font-weight: 600;
         }
-        .btn-gold:hover { background: var(--gold); color: var(--dark-emerald); transform: scale(1.05); }
+        .btn-gold:hover { background: var(--gold); color: var(--dark-emerald); }
 
         .timeline { text-align: left; border-left: 1px solid var(--gold); margin: 0 10px 0 35px; padding-left: 25px; }
         .time-block { margin-bottom: 40px; position: relative; }
         .time-block::before { content: ''; position: absolute; left: -30.5px; top: 8px; width: 10px; height: 10px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 10px var(--gold); }
         .t-time { font-family: 'Cormorant Infant', serif; font-size: 1.8rem; color: var(--gold); }
         .t-desc { font-size: 1.1rem; margin: 5px 0; }
-        .t-small { font-size: 0.9rem; opacity: 0.7; font-weight: 200; }
+        .t-small { font-size: 0.85rem; opacity: 0.7; font-weight: 300; line-height: 1.3; }
 
-        .palette { 
-            display: flex; 
-            flex-direction: row;
-            flex-wrap: nowrap;
-            justify-content: center;
-            gap: 15px; 
-            margin: 30px 0; 
-            overflow-x: auto;
-            padding-bottom: 10px;
-        }
-        .dot { 
-            width: 60px; height: 60px; 
-            min-width: 60px; min-height: 60px;
-            border-radius: 50%; 
-            border: 2px solid rgba(255,255,255,0.2);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
-            flex-shrink: 0;
-        }
+        .palette { display: flex; flex-direction: row; justify-content: center; gap: 10px; margin: 30px 0; overflow-x: auto; padding-bottom: 10px; }
+        .dot { width: 50px; height: 50px; min-width: 50px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; }
 
-        .map-btn-wrapper { margin-top: 25px; }
-        
-        .vk-link-text {
-            color: var(--gold);
-            text-decoration: none;
-            border-bottom: 1px dashed var(--gold);
-            transition: 0.3s;
-        }
-        .vk-link-text:hover { opacity: 0.7; }
+        .vk-link-text { color: var(--gold); text-decoration: none; border-bottom: 1px dashed var(--gold); }
 
-        .rsvp-form input[type="text"] { 
-            width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--gold); 
-            color: #fff; padding: 15px 0; margin-bottom: 30px; outline: none; font-size: 1.1rem; border-radius: 0;
-            font-family: inherit;
-        }
-        .rsvp-form select {
-            width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--gold); 
-            color: #fff; padding: 15px; margin-bottom: 30px; outline: none; font-size: 1.1rem; border-radius: 5px;
+        .rsvp-form input[type="text"], .rsvp-form select { 
+            width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(212,196,168,0.3); 
+            color: #fff; padding: 15px; margin-bottom: 20px; outline: none; font-size: 1rem; border-radius: 10px;
             font-family: inherit;
         }
         .submit-btn { 
             width: 100%; background: var(--gold); color: var(--dark-emerald); border: none; 
-            padding: 20px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
-            transition: 0.3s;
+            padding: 20px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; border-radius: 10px;
         }
-        .submit-btn:hover { background: var(--white); color: #000; letter-spacing: 3px; }
 
-        .footer { padding: 120px 20px; text-align: center; }
+        .footer { padding: 80px 20px 100px; text-align: center; }
         .footer-text { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: var(--gold); margin-bottom: 10px; }
-        .footer-date { letter-spacing: 5px; font-size: 1.1rem; color: var(--gold); opacity: 0.8; }
+        .footer-date { font-size: 1.2rem; letter-spacing: 5px; color: var(--gold); opacity: 0.8; font-weight: 300; }
 
         @media (max-width: 450px) {
-            h2.title { font-size: 2.4rem; }
-            .timeline { margin-left: 20px; }
-            .time-block::before { left: -25.5px; }
-            .dot { width: 50px; height: 50px; min-width: 50px; min-height: 50px; }
+            h2.title { font-size: 2.2rem; }
+            .name-line { font-size: 3.5rem; }
         }
     </style>
 </head>
@@ -186,7 +141,7 @@
                 <div class="time-block">
                     <div class="t-time">10:00</div>
                     <div class="t-desc">Торжественная церемония в ЗАГСе</div>
-                    <div class="t-small">(Мероприятие только для ближних родственников)</div>
+                    <div class="t-small">Мероприятие только для ближних родственников</div>
                 </div>
                 <div class="time-block">
                     <div class="t-time">16:00</div>
@@ -209,7 +164,6 @@
             <h2 class="title">Dress Code</h2>
             <div class="divider"></div>
             <p class="subtitle">Цветовая палитра</p>
-            <p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px;">Мы будем признательны, если вы поддержите палитру нашей свадьбы:</p>
             <div class="palette">
                 <div class="dot" style="background-color: #5d1421;"></div>
                 <div class="dot" style="background-color: #647367;"></div>
@@ -218,6 +172,7 @@
                 <div class="dot" style="background-color: #f7e6dc;"></div>
                 <div class="dot" style="background-color: #04382c;"></div>
             </div>
+            <p style="font-size: 0.9rem; opacity: 0.8;">Будем признательны, если вы поддержите палитру нашей свадьбы</p>
         </div>
     </section>
 
@@ -230,8 +185,8 @@
                 <a href="https://vk.com/dve_bashni" target="_blank" class="vk-link-text">Площадка "Две Башни"</a>
             </p>
             <p>пос. Студёный, ул. Набережная, 7</p>
-            <div class="map-btn-wrapper">
-                <a href="https://maps.app.goo.gl/EagTPqrnwQLuawKV6" target="_blank" class="btn-gold">Открыть карту</a>
+            <div style="margin-top: 25px;">
+                <a href="https://yandex.ru/maps/-/CPr-BCJl" target="_blank" class="btn-gold">Открыть карту</a>
             </div>
         </div>
     </section>
@@ -240,38 +195,32 @@
         <div class="glass-panel">
             <h2 class="title">RSVP</h2>
             <div class="divider"></div>
-            <p class="subtitle">Подтверждение</p>
-            <p style="margin-bottom: 30px;">Пожалуйста, подтвердите ваше участие до 01.06.2026</p>
-            
-            <form class="rsvp-form" action="https://api.sheetmonkey.io/form/qLfaeCxHNY8uUt8npVnSnm" method="POST">
+            <p class="subtitle">Анкета гостя</p>
+            <form action="https://api.sheetmonkey.io/form/qLfaeCxHNY8uUt8npVnSnm" method="POST" class="rsvp-form">
+                <input type="text" name="Name" placeholder="Ваше Имя и Фамилия" required>
                 
-                <input type="text" name="Имя_и_Фамилия" placeholder="Ваше Имя и Фамилия" required>
-                
-                <div style="text-align: left; margin-bottom: 25px;">
-                    <p style="color: var(--gold); font-size: 0.95rem; margin-bottom: 15px;">Планируете ли вы быть?</p>
-                    <label style="display: block; margin-bottom: 12px; font-size: 0.9rem;"><input type="radio" name="Присутствие" value="Да, с удовольствием" required> Да, с удовольствием</label>
-                    <label style="display: block; font-size: 0.9rem;"><input type="radio" name="Присутствие" value="К сожалению, не смогу"> К сожалению, не смогу</label>
+                <div style="text-align: left; margin-bottom: 20px; padding-left: 10px;">
+                    <p style="margin-bottom: 10px; color: var(--gold);">Сможете ли вы присутствовать?</p>
+                    <label style="display: block; margin-bottom: 10px;"><input type="radio" name="Attending" value="Yes" required> Да, с удовольствием</label>
+                    <label style="display: block;"><input type="radio" name="Attending" value="No"> К сожалению, не смогу</label>
                 </div>
-                
-                <div style="text-align: left; margin-bottom: 25px;">
-                    <p style="color: var(--gold); font-size: 0.95rem; margin-bottom: 10px;">Будете ли вы с парой (+1)?</p>
-                    <select name="Плюс_один" required>
-                        <option value="" disabled selected>Выберите вариант</option>
-                        <option value="Один/одна">Приду один/одна</option>
-                        <option value="С парой (+1)">Приду с парой (+1)</option>
-                    </select>
-                </div>
-                
-                <input type="text" name="Любимая_песня" placeholder="Любимая песня для танцев">
-                
+
+                <select name="PlusOne" required>
+                    <option value="" disabled selected>Будете ли вы с парой?</option>
+                    <option value="Alone">Приду один/одна</option>
+                    <option value="With Partner">Приду с парой (+1)</option>
+                </select>
+
+                <input type="text" name="Song" placeholder="Любимая песня для танцев">
+
                 <button type="submit" class="submit-btn">Отправить ответ</button>
             </form>
         </div>
     </section>
 
     <div class="footer reveal">
-        <div class="footer-text">Ждём вас!</div>
-        <div class="footer-date">26.06.2026</div>
+        <div class="footer-text">До встречи!</div>
+        <div class="footer-date">26.06.26</div>
     </div>
 
     <script>
@@ -284,7 +233,7 @@
             document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
             document.getElementById("mins").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
         }
-        setInterval(updateCountdown, 60000); updateCountdown();
+        setInterval(updateCountdown, 1000); updateCountdown();
 
         function reveal() {
             const reveals = document.querySelectorAll(".reveal");
@@ -297,11 +246,11 @@
         window.addEventListener("scroll", reveal); reveal();
 
         function generateICS() {
-            const icsMsg = "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:20260626T133000Z\nSUMMARY:Свадьба Александры и Валентина\nLOCATION:Площадка 'Две Башни', пос. Студёный\nEND:VEVENT\nEND:VCALENDAR";
+            const icsMsg = "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:20260626T133000Z\nSUMMARY:Свадьба Александры и Валентина\nLOCATION:Площадка 'Две Башни'\nEND:VEVENT\nEND:VCALENDAR";
             const blob = new Blob([icsMsg], { type: 'text/calendar;charset=utf-8' });
             const link = document.createElement('a');
             link.href = window.URL.createObjectURL(blob);
-            link.download = 'wedding_day.ics';
+            link.download = 'wedding.ics';
             link.click();
         }
     </script>
