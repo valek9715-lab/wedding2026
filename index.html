@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Приглашение на свадьбу</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Infant:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --dark-emerald: #021410;
+            --gold: #D4C4A8;
+            --white: #F5F5F5;
+            --floral-img: url('https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&q=80&w=1800');
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            margin: 0; padding: 0;
+            background-color: var(--dark-emerald);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .bg-fixed {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-image: linear-gradient(rgba(2, 20, 16, 0.6), rgba(2, 20, 16, 0.85)), var(--floral-img);
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .reveal { opacity: 0; transform: translateY(20px); transition: all 1s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .section { 
+            padding: 60px 15px; 
+            text-align: center; 
+            max-width: 800px; 
+            margin: 0 auto; 
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            padding: 45px 20px;
+            border: 1px solid rgba(212, 196, 168, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+
+        h2.title { font-family: 'Cormorant Infant', serif; font-size: 3rem; color: var(--gold); margin: 0 0 10px; font-weight: 400; }
+        .subtitle { text-transform: uppercase; letter-spacing: 3px; font-size: 0.75rem; margin-bottom: 30px; color: var(--gold); opacity: 0.8; }
+
+        .divider { width: 100px; height: 1px; background: var(--gold); margin: 0 auto 30px; position: relative; }
+        .divider::after { content: '❦'; position: absolute; color: var(--gold); top: -12px; left: calc(50% - 10px); background: transparent; padding: 0 5px; }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .names { font-family: 'Great Vibes', cursive; color: var(--gold); line-height: 1.1; margin-bottom: 20px; }
+        .name-line { font-size: clamp(3rem, 12vw, 5.5rem); display: block; }
+        .ampersand { font-size: 2.5rem; display: block; margin: 5px 0; opacity: 0.8; }
+
+        .date-line {
+            font-size: 1.4rem; letter-spacing: 5px; margin-bottom: 30px;
+            border-bottom: 1px solid var(--gold); padding-bottom: 10px; width: 250px;
+        }
+
+        .timer { display: flex; gap: 15px; justify-content: center; margin-bottom: 35px; }
+        .timer-item span { display: block; font-size: 2.2rem; color: var(--gold); font-weight: 200; }
+        .timer-item { font-size: 0.7rem; letter-spacing: 1px; color: var(--white); }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 16px 32px; border: 1px solid var(--gold); color: var(--gold);
+            text-decoration: none; font-size: 0.75rem; letter-spacing: 2px;
+            text-transform: uppercase; transition: 0.3s; background: transparent;
+            font-weight: 600;
+        }
+        .btn-gold:hover { background: var(--gold); color: var(--dark-emerald); transform: scale(1.05); }
+
+        .timeline { text-align: left; border-left: 1px solid var(--gold); margin: 0 10px 0 35px; padding-left: 25px; }
+        .time-block { margin-bottom: 40px; position: relative; }
+        .time-block::before { content: ''; position: absolute; left: -30.5px; top: 8px; width: 10px; height: 10px; background: var(--gold); border-radius: 50%; box-shadow: 0 0 10px var(--gold); }
+        .t-time { font-family: 'Cormorant Infant', serif; font-size: 1.8rem; color: var(--gold); }
+        .t-desc { font-size: 1.1rem; margin: 5px 0; }
+        .t-small { font-size: 0.9rem; opacity: 0.7; font-weight: 200; }
+
+        .palette { 
+            display: flex; 
+            flex-direction: row;
+            flex-wrap: nowrap;
+            justify-content: center;
+            gap: 15px; 
+            margin: 30px 0; 
+            overflow-x: auto;
+            padding-bottom: 10px;
+        }
+        .dot { 
+            width: 60px; height: 60px; 
+            min-width: 60px; min-height: 60px;
+            border-radius: 50%; 
+            border: 2px solid rgba(255,255,255,0.2);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+
+        .map-btn-wrapper { margin-top: 25px; }
+        
+        .vk-link-text {
+            color: var(--gold);
+            text-decoration: none;
+            border-bottom: 1px dashed var(--gold);
+            transition: 0.3s;
+        }
+        .vk-link-text:hover { opacity: 0.7; }
+
+        .rsvp-form input[type="text"] { 
+            width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--gold); 
+            color: #fff; padding: 15px 0; margin-bottom: 30px; outline: none; font-size: 1.1rem; border-radius: 0;
+            font-family: inherit;
+        }
+        .rsvp-form select {
+            width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--gold); 
+            color: #fff; padding: 15px; margin-bottom: 30px; outline: none; font-size: 1.1rem; border-radius: 5px;
+            font-family: inherit;
+        }
+        .submit-btn { 
+            width: 100%; background: var(--gold); color: var(--dark-emerald); border: none; 
+            padding: 20px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
+            transition: 0.3s;
+        }
+        .submit-btn:hover { background: var(--white); color: #000; letter-spacing: 3px; }
+
+        .footer { padding: 120px 20px; text-align: center; }
+        .footer-text { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: var(--gold); margin-bottom: 10px; }
+        .footer-date { letter-spacing: 5px; font-size: 1.1rem; color: var(--gold); opacity: 0.8; }
+
+        @media (max-width: 450px) {
+            h2.title { font-size: 2.4rem; }
+            .timeline { margin-left: 20px; }
+            .time-block::before { left: -25.5px; }
+            .dot { width: 50px; height: 50px; min-width: 50px; min-height: 50px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-fixed"></div>
+
+    <section class="hero">
+        <div class="names reveal active">
+            <span class="name-line">Александра</span>
+            <span class="ampersand">&</span>
+            <span class="name-line">Валентин</span>
+        </div>
+        <div class="date-line reveal active">26.06.2026</div>
+        <div id="countdown" class="timer reveal active">
+            <div class="timer-item"><span id="days">00</span>дней</div>
+            <div class="timer-item"><span id="hours">00</span>часов</div>
+            <div class="timer-item"><span id="mins">00</span>мин</div>
+        </div>
+        <a href="javascript:void(0)" onclick="generateICS()" class="btn-gold reveal active">Добавить в календарь</a>
+    </section>
+
+    <section class="section reveal">
+        <div class="glass-panel">
+            <h2 class="title">Timing</h2>
+            <div class="divider"></div>
+            <p class="subtitle">Программа дня</p>
+            <div class="timeline">
+                <div class="time-block">
+                    <div class="t-time">10:00</div>
+                    <div class="t-desc">Торжественная церемония в ЗАГСе</div>
+                    <div class="t-small">(Мероприятие только для ближних родственников)</div>
+                </div>
+                <div class="time-block">
+                    <div class="t-time">16:00</div>
+                    <div class="t-desc">Сбор гостей</div>
+                </div>
+                <div class="time-block">
+                    <div class="t-time">16:30</div>
+                    <div class="t-desc">Welcome-фуршет на свежем воздухе</div>
+                </div>
+                <div class="time-block">
+                    <div class="t-time">18:00</div>
+                    <div class="t-desc">Ужин и танцы до утра</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal">
+        <div class="glass-panel">
+            <h2 class="title">Dress Code</h2>
+            <div class="divider"></div>
+            <p class="subtitle">Цветовая палитра</p>
+            <p style="font-size: 0.95rem; line-height: 1.6; margin-bottom: 25px;">Мы будем признательны, если вы поддержите палитру нашей свадьбы:</p>
+            <div class="palette">
+                <div class="dot" style="background-color: #5d1421;"></div>
+                <div class="dot" style="background-color: #647367;"></div>
+                <div class="dot" style="background-color: #9ead9f;"></div>
+                <div class="dot" style="background-color: #e4c4b6;"></div>
+                <div class="dot" style="background-color: #f7e6dc;"></div>
+                <div class="dot" style="background-color: #04382c;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal">
+        <div class="glass-panel">
+            <h2 class="title">Location</h2>
+            <div class="divider"></div>
+            <p class="subtitle">Место встречи</p>
+            <p style="font-size: 1.1rem; margin-bottom: 10px;">
+                <a href="https://vk.com/dve_bashni" target="_blank" class="vk-link-text">Площадка "Две Башни"</a>
+            </p>
+            <p>пос. Студёный, ул. Набережная, 7</p>
+            <div class="map-btn-wrapper">
+                <a href="https://maps.app.goo.gl/EagTPqrnwQLuawKV6" target="_blank" class="btn-gold">Открыть карту</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section reveal">
+        <div class="glass-panel">
+            <h2 class="title">RSVP</h2>
+            <div class="divider"></div>
+            <p class="subtitle">Подтверждение</p>
+            <p style="margin-bottom: 30px;">Пожалуйста, подтвердите ваше участие до 01.06.2026</p>
+            
+            <form class="rsvp-form" action="https://api.sheetmonkey.io/form/qLfaeCxHNY8uUt8npVnSnm" method="POST">
+                
+                <input type="text" name="Имя_и_Фамилия" placeholder="Ваше Имя и Фамилия" required>
+                
+                <div style="text-align: left; margin-bottom: 25px;">
+                    <p style="color: var(--gold); font-size: 0.95rem; margin-bottom: 15px;">Планируете ли вы быть?</p>
+                    <label style="display: block; margin-bottom: 12px; font-size: 0.9rem;"><input type="radio" name="Присутствие" value="Да, с удовольствием" required> Да, с удовольствием</label>
+                    <label style="display: block; font-size: 0.9rem;"><input type="radio" name="Присутствие" value="К сожалению, не смогу"> К сожалению, не смогу</label>
+                </div>
+                
+                <div style="text-align: left; margin-bottom: 25px;">
+                    <p style="color: var(--gold); font-size: 0.95rem; margin-bottom: 10px;">Будете ли вы с парой (+1)?</p>
+                    <select name="Плюс_один" required>
+                        <option value="" disabled selected>Выберите вариант</option>
+                        <option value="Один/одна">Приду один/одна</option>
+                        <option value="С парой (+1)">Приду с парой (+1)</option>
+                    </select>
+                </div>
+                
+                <input type="text" name="Любимая_песня" placeholder="Любимая песня для танцев">
+                
+                <button type="submit" class="submit-btn">Отправить ответ</button>
+            </form>
+        </div>
+    </section>
+
+    <div class="footer reveal">
+        <div class="footer-text">Ждём вас!</div>
+        <div class="footer-date">26.06.2026</div>
+    </div>
+
+    <script>
+        const weddingDate = new Date("June 26, 2026 16:30:00").getTime();
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+            if (distance < 0) return;
+            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById("mins").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+        }
+        setInterval(updateCountdown, 60000); updateCountdown();
+
+        function reveal() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                if (reveals[i].getBoundingClientRect().top < window.innerHeight - 50) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal); reveal();
+
+        function generateICS() {
+            const icsMsg = "BEGIN:VCALENDAR\nVERSION:2.0\nBEGIN:VEVENT\nDTSTART:20260626T133000Z\nSUMMARY:Свадьба Александры и Валентина\nLOCATION:Площадка 'Две Башни', пос. Студёный\nEND:VEVENT\nEND:VCALENDAR";
+            const blob = new Blob([icsMsg], { type: 'text/calendar;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = window.URL.createObjectURL(blob);
+            link.download = 'wedding_day.ics';
+            link.click();
+        }
+    </script>
+</body>
+</html>
